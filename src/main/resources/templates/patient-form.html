@@ -1,29 +1,90 @@
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
-  <body>
-    <form th:action="@{/fichas}"
-          th:object="${patient}"
-          method="post">
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
 
-      <label>Nombre:</label>
-      <input type="text" th:field="*{name}">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo paciente</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
 
-      <label>Especie:</label>
-      <input type="text" th:field="*{species}">
+<body>
 
-      <label>Raza:</label>
-      <input type="text" th:field="*{race}">
+<header class="navbar">
+  <div class="navbar-title">
+    Veterinaria
+  </div>
+</header>
 
-      <label>Edad:</label>
-      <input type="text" th:field="*{age}">
+<main class="form-container">
 
-      <label>Dueno:</label>
-      <input type="text" th:field="*{owner}">
+  <h1>Nuevo paciente</h1>
 
-      <button type="submit">
-        Guardar paciente
-      </button>
+  <form th:action="@{/fichas}"
+        th:object="${patient}"
+        method="post">
 
-    </form>
-  </body>
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input
+              id="name"
+              type="text"
+              class="form-control"
+              th:field="*{name}"
+              required>
+    </div>
+
+    <div class="form-group">
+      <label for="species">Especie:</label>
+      <input
+              id="species"
+              type="text"
+              class="form-control"
+              th:field="*{species}"
+              required>
+    </div>
+
+    <div class="form-group">
+      <label for="race">Raza:</label>
+      <input
+              id="race"
+              type="text"
+              class="form-control"
+              th:field="*{race}"
+              required>
+    </div>
+
+    <div class="form-group">
+      <label for="age">Edad:</label>
+      <input
+              id="age"
+              type="number"
+              class="form-control"
+              th:field="*{age}"
+              required>
+    </div>
+
+    <div class="form-group">
+      <label for="owner">Dueño:</label>
+      <input
+              id="owner"
+              type="text"
+              class="form-control"
+              th:field="*{owner}"
+              required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+      Guardar paciente
+    </button>
+
+    <a href="/fichas" class="btn btn-secondary">
+      Cancelar
+    </a>
+
+  </form>
+
+</main>
+
+</body>
 </html>
-

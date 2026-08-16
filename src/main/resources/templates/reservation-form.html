@@ -1,74 +1,100 @@
-
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <meta charset="UTF-8">
   <title>Nueva reserva</title>
+  <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 
 <body>
 
-<h1>Nueva reserva</h1>
+<header class="navbar">
+  <div class="navbar-title">
+    Veterinaria
+  </div>
+</header>
 
-<!-- Mensaje de error -->
-<p th:if="${error}"
-   th:text="${error}">
-</p>
+<main class="form-container">
 
-<form th:if="${patients != null and !patients.isEmpty()}"
-      th:action="@{/reservations}"
-      th:object="${reservation}"
-      method="post">
+  <h1>Nueva reserva</h1>
 
-  <div>
-    <label for="date">
-      Fecha y hora:
-    </label>
-
-    <input
-            type="datetime-local"
-            id="date"
-            th:field="*{date}"
-            required
-    >
+  <div th:if="${error}"
+       class="alert alert-error"
+       th:text="${error}">
   </div>
 
-  <br>
+  <form th:if="${patients != null and !patients.isEmpty()}"
+        th:action="@{/reservations}"
+        th:object="${reservation}"
+        method="post">
 
-  <div>
-    <label for="patient">
-      Paciente:
-    </label>
+    <div class="form-group">
 
-    <select id="patient"
-            name="patientId"
-            required>
+      <label for="date">
+        Fecha y hora:
+      </label>
 
-      <option value="">
-        -- Seleccione un paciente --
-      </option>
+      <input
+              type="datetime-local"
+              id="date"
+              class="form-control"
+              th:field="*{date}"
+              required>
 
-      <option
-              th:each="patient : ${patients}"
-              th:value="${patient.id}"
-              th:text="${patient.name + ' - ' + patient.owner}">
-      </option>
+    </div>
 
-    </select>
-  </div>
+    <div class="form-group">
 
-  <br>
+      <label for="patient">
+        Paciente:
+      </label>
 
-  <button type="submit">
-    Crear reserva
-  </button>
+      <select
+              id="patient"
+              name="patientId"
+              class="form-control"
+              required>
 
-</form>
+        <option value="">
+          -- Seleccione un paciente --
+        </option>
+
+        <option
+                th:each="patient : ${patients}"
+                th:value="${patient.id}"
+                th:text="${patient.name + ' - ' + patient.owner}">
+        </option>
+
+      </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+      Crear reserva
+    </button>
+
+    <a href="/reservations"
+       class="btn btn-secondary">
+      Cancelar
+    </a>
+
+  </form>
+
+  <a th:if="${patients == null or patients.isEmpty()}"
+     href="/fichas/new"
+     class="btn btn-primary">
+    Registrar paciente
+  </a>
+
+  <a th:href="@{/reservations}"
+     class="btn btn-secondary">
+    Volver
+  </a>
+
+</main>
 
 </body>
-
-<a th:href="@{/reservations}">
-  Volver
-</a>
-
 </html>

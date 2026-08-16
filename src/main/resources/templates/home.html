@@ -1,45 +1,60 @@
 <!DOCTYPE HTML>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<title>Veterinaria</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<link rel="stylesheet" type="text/css" href="/static/style.css">
-</head>
-<body>
-<h1 th:text="|Bienvenido a ${name}!|"></h1>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-    <div>
-        <p>
-            Hola
-        <span sec:authentication="name">
-        </span>
-            Usted tiene permisos <span sec:authentication="authorities"></span>
-        </p>
+<head>
+    <title>Veterinaria</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="navbar-title">
+        Veterinaria
     </div>
-    <div>
-        <a href="/login?logout">
-            <button>Cerrar Sesion</button>
+
+    <div class="navbar-user">
+        <span sec:authentication="name"></span>
+    </div>
+</header>
+
+<main class="container">
+
+    <h1 th:text="|Bienvenido a ${name}!|"></h1>
+
+    <div class="options">
+
+        <div class="option-card">
+            <h3>Fichas clínicas</h3>
+            <p>Administrar los pacientes registrados.</p>
+
+            <a href="/fichas" class="btn btn-primary">
+                Ver fichas
+            </a>
+        </div>
+
+        <div class="option-card"
+             sec:authorize="hasAnyRole('DOCTOR','ADMIN')">
+
+            <h3>Agenda</h3>
+            <p>Consultar y crear reservas.</p>
+
+            <a href="/reservations" class="btn btn-primary">
+                Ver agenda
+            </a>
+        </div>
+
+    </div>
+
+    <div class="page-actions">
+        <a href="/login?logout" class="btn btn-danger">
+            Cerrar sesión
         </a>
     </div>
 
-    <div>
-        OPCIONES
-        <div>
-            <a href="/home" aria-disabled>
-                <button>Home</button>
-            </a>
-            <a
-                href="/fichas"
-            >
-                <button>Ver fichas</button>
-            </a>
-            <a
-                    href="/reservations"
-                    sec:authorize="hasAnyRole('DOCTOR','ADMIN')"
-            >
-                <button>Ver Agenda</button>
-            </a>
-        </div>
-    </div>
+</main>
+
 </body>
 </html>

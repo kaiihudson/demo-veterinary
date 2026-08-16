@@ -1,45 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Fichas clinicas</title>
+    <title>Fichas clínicas</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
+
 <body>
-<h1>Pacientes</h1>
-<a href="/home">
-    <button>Volver</button>
-</a>
-<a href="/fichas/new">
-    <button>Agregar paciente</button>
-</a>
 
-<table>
+<header class="navbar">
+    <div class="navbar-title">
+        Fichas clínicas
+    </div>
+</header>
 
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Nombre</th>
-        <th>Especie</th>
-        <th>Raza</th>
-        <th>Edad</th>
-        <th>Dueno</th>
-    </tr>
-    </thead>
+<main class="container">
 
-    <tbody>
+    <h1>Pacientes</h1>
 
-    <tr th:each="patient : ${patients}">
+    <div class="page-actions">
 
-        <td th:text="${patient.id}"></td>
-        <td th:text="${patient.name}"></td>
-        <td th:text="${patient.species}"></td>
-        <td th:text="${patient.race}"></td>
-        <td th:text="${patient.age}"></td>
-        <td th:text="${patient.owner}"></td>
-    </tr>
+        <a href="/home" class="btn btn-secondary">
+            Volver
+        </a>
 
-    </tbody>
+        <a href="/fichas/new" class="btn btn-success">
+            Agregar paciente
+        </a>
 
-</table>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="patient : ${patients}">
+
+                <td th:text="${patient.id}"></td>
+                <td th:text="${patient.name}"></td>
+                <td th:text="${patient.species}"></td>
+                <td th:text="${patient.race}"></td>
+                <td th:text="${patient.age}"></td>
+                <td th:text="${patient.owner}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
 </body>
 </html>

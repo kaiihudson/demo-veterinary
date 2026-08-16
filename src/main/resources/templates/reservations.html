@@ -1,36 +1,65 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Crear Reserva</title>
+    <title>Agenda</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
+
 <body>
 
-<a href="/home">
-    <button>Volver</button>
-</a>
-<a href="/reservations/new">
-    <button>Agregar paciente</button>
-</a>
+<header class="navbar">
+    <div class="navbar-title">
+        Agenda de reservas
+    </div>
+</header>
 
-<table>
+<main class="container">
 
-    <thead>
-    <tr>
-        <th>Fecha</th>
-        <th>Paciente</th>
-    </tr>
-    </thead>
+    <h1>Reservas</h1>
 
-    <tbody>
+    <div class="page-actions">
 
-    <tr th:each="reservation : ${reservations}">
-        <td th:text="${reservation.date}"></td>
-        <td th:text="${reservation.patient.name}"></td>
-    </tr>
+        <a href="/home" class="btn btn-secondary">
+            Volver
+        </a>
 
-    </tbody>
+        <a href="/reservations/new" class="btn btn-success">
+            Agregar reserva
+        </a>
 
-</table>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Paciente</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="reservation : ${reservations}">
+
+                <td th:text="${reservation.date}"></td>
+
+                <td th:text="${reservation.patient.name}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
 </body>
 </html>
