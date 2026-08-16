@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Nueva reserva</title>
+</head>
+
+<body>
+
+<h1>Nueva reserva</h1>
+
+<!-- Mensaje de error -->
+<p th:if="${error}"
+   th:text="${error}">
+</p>
+
+<form th:if="${patients != null and !patients.isEmpty()}"
+      th:action="@{/reservations}"
+      th:object="${reservation}"
+      method="post">
+
+  <div>
+    <label for="date">
+      Fecha y hora:
+    </label>
+
+    <input
+            type="datetime-local"
+            id="date"
+            th:field="*{date}"
+            required
+    >
+  </div>
+
+  <br>
+
+  <div>
+    <label for="patient">
+      Paciente:
+    </label>
+
+    <select id="patient"
+            name="patientId"
+            required>
+
+      <option value="">
+        -- Seleccione un paciente --
+      </option>
+
+      <option
+              th:each="patient : ${patients}"
+              th:value="${patient.id}"
+              th:text="${patient.name + ' - ' + patient.owner}">
+      </option>
+
+    </select>
+  </div>
+
+  <br>
+
+  <button type="submit">
+    Crear reserva
+  </button>
+
+</form>
+
+</body>
+
+<a th:href="@{/reservations}">
+  Volver
+</a>
+
+</html>

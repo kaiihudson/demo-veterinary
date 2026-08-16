@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Reserva</title>
+</head>
+<body>
+
+<a href="/home">
+    <button>Volver</button>
+</a>
+<a href="/reservations/new">
+    <button>Agregar paciente</button>
+</a>
+
+<table>
+
+    <thead>
+    <tr>
+        <th>Fecha</th>
+        <th>Paciente</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="reservation : ${reservations}">
+        <td th:text="${reservation.date}"></td>
+        <td th:text="${reservation.patient.name}"></td>
+    </tr>
+
+    </tbody>
+
+</table>
+</body>
+</html>

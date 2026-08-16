@@ -1,0 +1,45 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Veterinaria</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+<h1 th:text="|Bienvenido a ${name}!|"></h1>
+
+    <div>
+        <p>
+            Hola
+        <span sec:authentication="name">
+        </span>
+            Usted tiene permisos <span sec:authentication="authorities"></span>
+        </p>
+    </div>
+    <div>
+        <a href="/login?logout">
+            <button>Cerrar Sesion</button>
+        </a>
+    </div>
+
+    <div>
+        OPCIONES
+        <div>
+            <a href="/home" aria-disabled>
+                <button>Home</button>
+            </a>
+            <a
+                href="/fichas"
+            >
+                <button>Ver fichas</button>
+            </a>
+            <a
+                    href="/reservations"
+                    sec:authorize="hasAnyRole('DOCTOR','ADMIN')"
+            >
+                <button>Ver Agenda</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

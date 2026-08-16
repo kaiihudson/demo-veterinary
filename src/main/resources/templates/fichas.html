@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fichas clinicas</title>
+</head>
+<body>
+<h1>Pacientes</h1>
+<a href="/home">
+    <button>Volver</button>
+</a>
+<a href="/fichas/new">
+    <button>Agregar paciente</button>
+</a>
+
+<table>
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Especie</th>
+        <th>Raza</th>
+        <th>Edad</th>
+        <th>Dueno</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="patient : ${patients}">
+
+        <td th:text="${patient.id}"></td>
+        <td th:text="${patient.name}"></td>
+        <td th:text="${patient.species}"></td>
+        <td th:text="${patient.race}"></td>
+        <td th:text="${patient.age}"></td>
+        <td th:text="${patient.owner}"></td>
+    </tr>
+
+    </tbody>
+
+</table>
+</body>
+</html>
